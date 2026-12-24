@@ -1,25 +1,34 @@
 # Joyal George K J
 
-Developer portfolio and technical blog focused on JavaScript, TypeScript, frontend engineering, automation tooling, and open source exploration.
+> Independent software builder based in Kochi, India. Available for freelance, contract, and high-ownership full-time software engineering roles. Focuses on lean, maintainable architectures and long-term project stewardship.
 
-## Main Sections
+## Selected Open Source and Personal Projects
 
-- /portfolio
-- /blog
-- /lab
+- [Labeled CLI](https://github.com/hermetic-code/labeled-cli): Lightweight Linux package install manager that tags installed packages with custom labels so multi-package setups can be removed cleanly without leaving orphaned dependencies behind.
+- [Melodri](https://github.com/joyalgeorgekj/melodri): Media processing pipeline using Gemini 3 as a reasoning engine to identify soundtracks inside noisy or degraded video and audio files.
+- [PatchMyResume](https://github.com/joyalgeorgekj/PatchMyResume): ATS-proof resume tailoring web application built with Next.js, Appwrite, TypeScript, and Gemini AI to align real experience with job descriptions.
 
-## Topics
+Note: Commercial client production systems are omitted due to confidentiality agreements.
 
-- JavaScript
-- TypeScript
-- React
-- Next.js
-- Frontend Architecture
-- Automation
-- Open Source
-- Developer Tooling
-- Performance
+## How We Work
 
-## Blog
+- **Market Research**: Study the market and real user context after receiving requirements before writing code.
+- **Feasibility Study**: Validate technical scope, real constraints, and practical trade-offs so the plan holds up in production.
+- **End to End Delivery**: Full ownership from architecture through launch until every goal in the proposal is met.
+- **Long Term Stewardship**: Ongoing management and iteration for as long as needed, with clean project and documentation handover if the client ever transitions to another team.
 
-Technical writing and engineering reflections covering frontend systems, real-world debugging, architecture decisions, and developer workflows.
+## What We Build
+
+- **Websites**: Fast, editorial, and business websites built for clarity.
+- **Web Applications**: Custom internal tools, portals, and full software products.
+- **Desktop Applications**: Lightweight, dependable software built for daily work.
+- **Mobile Applications**: Practical mobile apps designed for real world use.
+- **Workflows and Automations**: Custom pipelines that remove repetitive manual tasks.
+- **Hardware and Software Proposals**: Combined hardware and software builds accepted within a clear, limited scope.
+
+## Contact
+
+- Website: https://joyalgeorgekj.com
+- GitHub: https://github.com/joyalgeorgekj
+- Email: joyalgeorgekj@duck.com
+- Location: Kochi, Kerala, India

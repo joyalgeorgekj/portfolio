@@ -2,12 +2,9 @@ import {
     personStructuredData,
     websiteStructuredData,
 } from "@/lib/structured-data";
-import MouseTrack from "../components/ui/MouseTrack";
-import Header from "../components/layout/Header";
-import Footer from "../components/layout/Footer";
 import type { Metadata } from "next";
 import "./globals.css";
-import "./cursor.css";
+// import "./cursor.css";
 import { BASE_URL, DESCRIPTION, NAME, TITLE } from "@/constants/basic";
 import { GoogleAnalytics } from "@next/third-parties/google";
 
@@ -109,12 +106,10 @@ export default function RootLayout({
 }: Readonly<{
     children: React.ReactNode;
 }>) {
-    fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/health`);
-
     return (
         <html lang="en">
             <head>
-                <script type="text/javascript">
+                <script type="text/javascript" defer>
                     {`(function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
         t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
@@ -126,24 +121,13 @@ export default function RootLayout({
                 <GoogleAnalytics gaId="G-GCNKNRKWZBu" />
             </head>
             <body className={`antialiased`}>
-                <Header />
                 <main className="relative w-full text-typography">
-                    {/* Background Effects */}
-                    <div className="effects-wrapper">
-                        <div className="sticky left-0 top-[20%] h-72 w-72 rounded-full bg-cyan-900/30 blur-3xl" />
-                        <div className="sticky left-[95%] top-[40%] h-80 w-80 rounded-full bg-violet-900/30 blur-3xl" />
-                        <div className="absolute bottom-10 left-1/3 h-64 w-64 rounded-full bg-blue-900/30 blur-3xl" />
-                    </div>
-
-                    {/* Mouse Tracer */}
-                    <MouseTrack />
-
                     <div>{children}</div>
                 </main>
-                <Footer />
 
                 <script
                     type="application/ld+json"
+                    defer
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify(websiteStructuredData()),
                     }}
@@ -151,6 +135,7 @@ export default function RootLayout({
 
                 <script
                     type="application/ld+json"
+                    defer
                     dangerouslySetInnerHTML={{
                         __html: JSON.stringify(personStructuredData()),
                     }}

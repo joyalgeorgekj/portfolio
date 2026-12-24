@@ -103,10 +103,10 @@ function page() {
                                 If you have questions regarding this privacy
                                 policy or your data, you can contact:
                                 <a
-                                    href="mailto:joyalgeorgekj@gmail.com"
+                                    href="mailto:joyalgeorgekj@duck.com"
                                     className="text-primary transition hover:opacity-80">
                                     {" "}
-                                    joyalgeorgekj@gmail.com
+                                    joyalgeorgekj@duck.com
                                 </a>
                             </p>
                         </div>

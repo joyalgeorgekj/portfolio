@@ -1,6 +1,4 @@
 import { BASE_URL, DESCRIPTION, NAME, TITLE } from "@/constants/basic";
-import { Blog } from "@/types/blog.type";
-import { Experiment } from "@/types/lab.type";
 
 export function websiteStructuredData() {
     return {
@@ -36,47 +34,5 @@ export function personStructuredData() {
             "Frontend Engineering",
             "Web Development",
         ],
-    };
-}
-
-export function blogStructuredData(post: Blog) {
-    return {
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        headline: post.title,
-        description: post.prevDescription,
-        author: {
-            "@type": "Person",
-            name: NAME,
-        },
-        publisher: {
-            "@type": "Person",
-            name: NAME,
-        },
-        mainEntityOfPage: `${BASE_URL}/blog/${post.id}`,
-        url: `${BASE_URL}/blog/${post.id}`,
-        datePublished: post.publishedAt,
-        dateModified: post.publishedAt,
-        image: `${BASE_URL}/blog/${post.id}/opengraph-image`,
-    };
-}
-
-export function labStructuredData(exp: Experiment) {
-    return {
-        "@context": "https://schema.org",
-        "@type": "labPosting",
-        headline: exp.title,
-        description: exp.desc,
-        author: {
-            "@type": "Person",
-            name: NAME,
-        },
-        publisher: {
-            "@type": "Person",
-            name: NAME,
-        },
-        mainEntityOfPage: `${BASE_URL}/lab/${exp.id}`,
-        url: `${BASE_URL}/lab/${exp.id}`,
-        image: `${BASE_URL}/lab/${exp.id}/opengraph-image`,
     };
 }

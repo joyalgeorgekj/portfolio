@@ -1,58 +1,52 @@
 "use client";
 
-import { BASE_URL } from "@/constants/basic";
 import { useEffect } from "react";
+import { SITE_META, PROJECTS } from "@/data/portfolio";
 
-function useConsoleUI() {
-    // Terms of Use   : ${BASE_URL}/terms
+let hasLogged = false;
 
+export default function useConsoleUI() {
     useEffect(() => {
-        console.group("Short Intro");
-        console.log(`Hey ______,
+        if (hasLogged || typeof window === "undefined") return;
+        hasLogged = true;
 
-Welcome, and thanks for stopping by.
+        const baseUrl = window.location.origin;
 
-Here's the short version:
+        console.log(
+            `%c ${SITE_META.fullName} %c ${SITE_META.role} `,
+            "background: #000000; color: #FFFFFF; font-weight: 700; padding: 6px 10px; font-family: sans-serif; letter-spacing: 0.1em;",
+            "background: #F5F5F3; color: #000000; font-weight: 500; padding: 6px 10px; font-family: monospace; letter-spacing: 0.08em;"
+        );
 
-I'm Joyal George K J, a software developer who enjoys building software that solves real problems. JavaScript and TypeScript are my primary tools, though I'm generally more interested in solving problems than being tied to a specific technology.
+        console.groupCollapsed("Short Intro");
+        console.log(`Hey,
 
-Over the years I've worked on web applications, developer tooling, automation systems, open source contributions, and various experiments. If you have an idea, proposal, opportunity, or something slightly crazy you'd like to build, don't hesitate to reach out.
+Welcome, and thanks for checking under the hood.
 
-Useful Links
-------------
-Home      : ${BASE_URL}/
-Portfolio : ${BASE_URL}/portfolio
-Blog      : ${BASE_URL}/blog
-Lab       : ${BASE_URL}/lab
-Open Source : ${BASE_URL}/portfolio#opensource
+I'm Joyal George K J, a software developer based in Kochi. I focus on building lean, maintainable software that solves real problems, without walking away after launch.
+
+Selected Work
+-------------
+${PROJECTS.map((p) => `${p.index}. ${p.title.replace("\u200B", "")} : ${p.linkUrl}`).join("\n")}
+
+Sections
+--------
+Home         : ${baseUrl}/#home
+Works        : ${baseUrl}/#works
+Approach     : ${baseUrl}/#approach
+Capabilities : ${baseUrl}/#capabilities
+Contact      : ${baseUrl}/#contact
+LLMs         : ${baseUrl}/llms.txt
 
 Connect
 -------
-GitHub    : https://github.com/joyalgeorgekj
-LinkedIn  : https://linkedin.com/in/joyalgeorgekj
-Mail      : joyalgeorgekj@gmail.com
+GitHub       : ${SITE_META.github}
+LinkedIn     : https://linkedin.com/in/joyalgeorgekj
+Mail         : ${SITE_META.email}
 
-Privacy & Security
-------------------
-Privacy Policy : ${BASE_URL}/privacy-policy
-Newsletter     : ${BASE_URL}/newsletter
+If you have an idea, a contract proposal, a role in mind, or spotted a bug, I'd genuinely love to hear from you.
 
-A quick note:
-
-This website uses Microsoft Clarity analytics to understand how visitors interact with the site and improve the experience. If you subscribe to the newsletter, your email address is stored only for newsletter updates and can be removed at any time using the unsubscribe link included in every email.
-
-For more information, please review the privacy policy and Microsoft's Clarity documentation.
-
-Thanks for visiting.
-
-If you have feedback, suggestions, found a bug, or just want to say hi, I'd genuinely love to hear from you.
-
-By
-Joyal George K J
-Software Developer`);
-        console.log(`Psst... try ${BASE_URL}/lab/welcome-links-generator`);
+Joyal George K J`);
         console.groupEnd();
     }, []);
 }
-
-export default useConsoleUI;
