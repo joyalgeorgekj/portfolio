@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { PROJECTS } from "@/data/portfolio";
+import { PROJECTS, APPROACH_STEPS, CAPABILITIES } from "@/data/portfolio";
 import StickyCardWrapper from "@/components/layout/StickyCardWrapper";
 import HeroCard from "@/components/sections/HeroCard";
 import ProjectCard from "@/components/sections/ProjectCard";
@@ -13,7 +13,7 @@ import useConsoleUI from "@/hooks/useConsoleUI";
 
 export default function PortfolioPage() {
     useConsoleUI();
-    
+
     const footerRef = useRef(null);
     const [showPreloader, setShowPreloader] = useState(true);
     const [heroReady, setHeroReady] = useState(false);
@@ -41,10 +41,7 @@ export default function PortfolioPage() {
 
             <main className="relative w-full bg-black">
                 <StickyCardWrapper id="home" zIndex={10}>
-                    <HeroCard
-                        ready={heroReady}
-                        onNavigate={handleNavigate}
-                    />
+                    <HeroCard ready={heroReady} onNavigate={handleNavigate} />
                 </StickyCardWrapper>
 
                 {PROJECTS.map((project, idx) => (
@@ -60,12 +57,29 @@ export default function PortfolioPage() {
                     </StickyCardWrapper>
                 ))}
 
-                <StickyCardWrapper id="approach" zIndex={30}>
-                    <HowWeWorkCard />
+                <StickyCardWrapper
+                    id="approach"
+                    steps={APPROACH_STEPS.length}
+                    zIndex={30}>
+                    {({ activeStep, scrollToStep }) => (
+                        <HowWeWorkCard
+                            activeStep={activeStep}
+                            onSelectStep={scrollToStep}
+                        />
+                    )}
                 </StickyCardWrapper>
 
-                <StickyCardWrapper id="capabilities" isLast zIndex={40}>
-                    <WhatWeBuildCard />
+                <StickyCardWrapper
+                    id="capabilities"
+                    steps={CAPABILITIES.length}
+                    isLast
+                    zIndex={40}>
+                    {({ activeStep, scrollToStep }) => (
+                        <WhatWeBuildCard
+                            activeStep={activeStep}
+                            onSelectStep={scrollToStep}
+                        />
+                    )}
                 </StickyCardWrapper>
             </main>
 
