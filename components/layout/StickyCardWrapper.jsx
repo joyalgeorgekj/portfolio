@@ -44,7 +44,7 @@ export default function StickyCardWrapper({
                 isLast ? "h-[120vh]" : "h-[150vh]"
             }`}
             style={{ zIndex }}>
-            <div className="sticky top-0 h-screen w-full flex items-center justify-center p-2 sm:p-3">
+            <div className="sticky top-0 h-dvh w-full flex items-center justify-center p-2 sm:p-3">
                 <motion.section
                     style={{
                         scale,
