@@ -48,12 +48,17 @@ export default function PortfolioPage() {
                     <StickyCardWrapper
                         key={project.id}
                         id={idx === 0 ? "works" : project.id}
+                        steps={3}
                         zIndex={20 + idx}>
-                        <ProjectCard
-                            project={project}
-                            index={idx + 1}
-                            total={PROJECTS.length}
-                        />
+                        {({ activeStep, scrollToStep }) => (
+                            <ProjectCard
+                                project={project}
+                                index={idx + 1}
+                                total={PROJECTS.length}
+                                activeStep={activeStep}
+                                onSelectStep={scrollToStep}
+                            />
+                        )}
                     </StickyCardWrapper>
                 ))}
 

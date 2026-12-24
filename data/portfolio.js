@@ -8,7 +8,8 @@ export const SITE_META = {
     email: "joyalgeorgekj@duck.com",
     github: "https://github.com/joyalgeorgekj",
     year: "2027",
-    linkedin: "https://linkedin.com/in/joyalgeorgekj"
+    linkedin: "https://linkedin.com/in/joyalgeorgekj",
+    resume: "/Joyal_George_K_J-Software_Developer.pdf"
 };
 
 export const HERO_LINES = ["JOYAL", "GEORGE", "K J"];
